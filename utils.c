@@ -1,35 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/21 11:42:31 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/21 11:42:31 by aakpinar         ###   ########.fr       */
+/*   Created: 2026/12/21 11:55:12 by aakpinar          #+#    #+#             */
+/*   Updated: 2026/12/21 11:55:12 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	has_duplicates(t_stack *s)
+/* Writes str and a newline to fd (1: standard output, 2: standard error). */
+void	put_line(int fd, char *str)
 {
-	int	i;
-	int	j;
+	int	len;
 
-	i = 0;
-	while (i < s->size)
-	{
-		j = i + 1;
-		while (j < s->size)
-		{
-			if (s->data[i] == s->data[j])
-				return (1);
-			j++;
-		}
-		i++;
-	}
-	return (0);
+	len = 0;
+	while (str[len] != '\0')
+		len++;
+	write(fd, str, len);
+	write(fd, "\n", 1);
 }
 
 void	free_stacks(t_stack *a, t_stack *b)
@@ -43,6 +35,6 @@ void	free_stacks(t_stack *a, t_stack *b)
 void	error_exit(t_stack *a, t_stack *b)
 {
 	free_stacks(a, b);
-	ft_putendl_fd("Error", 2);
+	put_line(2, "Error");
 	exit(1);
 }

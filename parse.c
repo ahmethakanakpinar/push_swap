@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:42:31 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/21 11:42:31 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:55:12 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,9 @@ static int	count_numbers(int argc, char **argv)
 	return (count);
 }
 
-/* Converts str to an int: an optional sign, then at least one digit and
-** nothing else, within the int range. Returns 0 if str is not like that. */
+/* Converts the number at the start of str. It ends at a space or at the end
+** of the string and must be an optional sign followed by digits only, within
+** the int range. Returns 0 if it is not like that. */
 static int	parse_int(char *str, int *out)
 {
 	long	result;
@@ -51,11 +52,11 @@ static int	parse_int(char *str, int *out)
 			sign = -1;
 		str++;
 	}
-	if (*str == '\0')
+	if (*str == '\0' || *str == ' ')
 		return (0);
-	while (*str)
+	while (*str != '\0' && *str != ' ')
 	{
-		if (!ft_isdigit(*str))
+		if (*str < '0' || *str > '9')
 			return (0);
 		result = result * 10 + (*str - '0');
 		if (result * sign > INT_MAX || result * sign < INT_MIN)
@@ -66,40 +67,50 @@ static int	parse_int(char *str, int *out)
 	return (1);
 }
 
-static void	free_words(char **words)
-{
-	int	i;
-
-	i = 0;
-	while (words[i])
-	{
-		free(words[i]);
-		i++;
-	}
-	free(words);
-}
-
 /* Adds the numbers of one argument to a. An argument may hold several
-** numbers ("3 2 1"). Returns 0 if one of them is invalid or there is none. */
+** numbers ("3 2 1"). Returns 0 if one is invalid or if there is none. */
 static int	parse_arg(char *arg, t_stack *a)
 {
-	char	**words;
-	int		ok;
-	int		i;
+	int	i;
+	int	found;
 
-	words = ft_split(arg, ' ');
-	if (!words)
-		return (0);
-	ok = (words[0] != NULL);
 	i = 0;
-	while (ok && words[i])
+	found = 0;
+	while (arg[i] != '\0')
 	{
-		ok = parse_int(words[i], &a->data[a->size]);
-		a->size++;
+		if (arg[i] == ' ')
+			i++;
+		else
+		{
+			if (!parse_int(arg + i, &a->data[a->size]))
+				return (0);
+			a->size++;
+			found = 1;
+			while (arg[i] != '\0' && arg[i] != ' ')
+				i++;
+		}
+	}
+	return (found);
+}
+
+static int	has_duplicates(t_stack *s)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < s->size)
+	{
+		j = i + 1;
+		while (j < s->size)
+		{
+			if (s->data[i] == s->data[j])
+				return (1);
+			j++;
+		}
 		i++;
 	}
-	free_words(words);
-	return (ok);
+	return (0);
 }
 
 /* Fills a with the arguments, the first one on top, and gives b the same
