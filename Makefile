@@ -6,7 +6,7 @@ CFLAGS		= -Wall -Wextra -Werror
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-SRCS		= main.c
+SRCS		= main.c parse.c stack_utils.c
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)
