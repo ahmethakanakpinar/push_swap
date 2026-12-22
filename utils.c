@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:55:12 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/22 20:02:14 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/22 20:03:43 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,21 @@ int	str_equal(char *s1, char *s2)
 	while (s1[i] != '\0' && s1[i] == s2[i])
 		i++;
 	return (s1[i] == s2[i]);
+}
+
+/* Returns 1 if s is in ascending order from the top, 0 otherwise. */
+int	is_sorted(t_stack *s)
+{
+	int	i;
+
+	i = 0;
+	while (i < s->size - 1)
+	{
+		if (s->data[i] > s->data[i + 1])
+			return (0);
+		i++;
+	}
+	return (1);
 }
 
 void	free_stacks(t_stack *a, t_stack *b)
