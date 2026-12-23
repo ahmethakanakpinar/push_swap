@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:41:25 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/22 20:03:43 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/24 00:27:46 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,8 @@ int	main(int argc, char **argv)
 		index_values(&a, &b);
 		if (a.size <= 5)
 			sort_small(&a, &b);
+		else
+			sort_big(&a, &b);
 	}
 	free_stacks(&a, &b);
 	return (0);

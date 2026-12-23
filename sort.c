@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 20:03:43 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/22 20:03:43 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/24 00:27:46 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,4 +42,52 @@ void	sort_small(t_stack *a, t_stack *b)
 	sort_three(a, b);
 	while (b->size > 0)
 		do_op(a, b, "pa");
+}
+
+/* Called right after pb, when the pushed value is one of the smaller ones
+** of the window: it goes to the bottom of b. If a's next move is ra anyway
+** (its top and bottom are both outside the window), rr does both at once. */
+static void	rotate_b(t_stack *a, t_stack *b, int chunk)
+{
+	int	limit;
+
+	limit = b->size + chunk;
+	if (a->size > 0 && a->data[0] > limit && a->data[a->size - 1] > limit)
+		do_op(a, b, "rr");
+	else
+		do_op(a, b, "rb");
+}
+
+/* Phase 1: moves every value from a to b. The window is the ranks up to
+** b->size + chunk, so it slides up as b fills. If the top of a is inside
+** the window it goes to b; if only the bottom is, rra brings it up;
+** otherwise ra. Big values stay near the top of b, small ones go down. */
+static void	push_chunks(t_stack *a, t_stack *b, int chunk)
+{
+	while (a->size > 0)
+	{
+		if (a->data[0] <= b->size + chunk)
+		{
+			do_op(a, b, "pb");
+			if (b->data[0] < b->size)
+				rotate_b(a, b, chunk);
+		}
+		else if (a->data[a->size - 1] <= b->size + chunk)
+			do_op(a, b, "rra");
+		else
+			do_op(a, b, "ra");
+	}
+}
+
+/* For more than 5 numbers. After phase 1, a is empty and b holds the ranks
+** 0..n-1, so the biggest value left in b is always b->size - 1. Phase 2
+** brings it to the top of b and pushes it to a, until b is empty. */
+void	sort_big(t_stack *a, t_stack *b)
+{
+	push_chunks(a, b, a->size / 25 + 10);
+	while (b->size > 0)
+	{
+		rotate_to_top(a, b, 'b', b->size - 1);
+		do_op(a, b, "pa");
+	}
 }

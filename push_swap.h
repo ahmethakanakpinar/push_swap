@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:41:25 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/22 20:03:43 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/24 00:27:46 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,5 +42,6 @@ void	rotate_to_top(t_stack *a, t_stack *b, char name, int value);
 
 /* sort.c */
 void	sort_small(t_stack *a, t_stack *b);
+void	sort_big(t_stack *a, t_stack *b);
 
 #endif
