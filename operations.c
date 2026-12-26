@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 20:02:14 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/22 20:02:14 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/26 16:48:52 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ static void	swap(t_stack *s)
 	s->data[1] = tmp;
 }
 
-/* Moves the top element of from onto the top of to. */
 static void	push(t_stack *from, t_stack *to)
 {
 	int	i;
@@ -47,7 +46,6 @@ static void	push(t_stack *from, t_stack *to)
 	}
 }
 
-/* The top element goes to the bottom, the others move up by one. */
 static void	rotate(t_stack *s)
 {
 	int	first;
@@ -65,7 +63,6 @@ static void	rotate(t_stack *s)
 	s->data[s->size - 1] = first;
 }
 
-/* The bottom element goes to the top, the others move down by one. */
 static void	reverse_rotate(t_stack *s)
 {
 	int	last;
@@ -83,8 +80,6 @@ static void	reverse_rotate(t_stack *s)
 	s->data[0] = last;
 }
 
-/* Runs the instruction named op: sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb
-** or rrr. This is the only place where the instructions are defined. */
 void	apply_op(t_stack *a, t_stack *b, char *op)
 {
 	if (str_equal(op, "sa") || str_equal(op, "ss"))

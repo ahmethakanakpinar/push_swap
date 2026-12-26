@@ -6,13 +6,12 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 14:24:57 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/24 14:24:57 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/26 16:48:52 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Returns 1 if line is exactly one of the 11 instructions, 0 otherwise. */
 static int	is_valid_op(char *line)
 {
 	return (str_equal(line, "sa") || str_equal(line, "sb")
@@ -23,11 +22,6 @@ static int	is_valid_op(char *line)
 		|| str_equal(line, "rrr"));
 }
 
-/* Reads the standard input one character at a time and runs each line as
-** an instruction. A line must be exactly an instruction followed by '\n':
-** an unknown name, spaces, an empty line or a last line without '\n' is an
-** error. No instruction is longer than 3 characters, so line has room for
-** 3 characters and the '\0'. */
 static void	read_instructions(t_stack *a, t_stack *b)
 {
 	char	line[4];

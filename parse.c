@@ -6,14 +6,13 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:42:31 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/21 11:55:12 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/26 16:48:52 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <limits.h>
 #include "push_swap.h"
 
-/* Counts the numbers in all arguments. Numbers are separated by spaces. */
 static int	count_numbers(int argc, char **argv)
 {
 	int	count;
@@ -36,9 +35,6 @@ static int	count_numbers(int argc, char **argv)
 	return (count);
 }
 
-/* Converts the number at the start of str. It ends at a space or at the end
-** of the string and must be an optional sign followed by digits only, within
-** the int range. Returns 0 if it is not like that. */
 static int	parse_int(char *str, int *out)
 {
 	long	result;
@@ -67,8 +63,6 @@ static int	parse_int(char *str, int *out)
 	return (1);
 }
 
-/* Adds the numbers of one argument to a. An argument may hold several
-** numbers ("3 2 1"). Returns 0 if one is invalid or if there is none. */
 static int	parse_arg(char *arg, t_stack *a)
 {
 	int	i;
@@ -113,8 +107,6 @@ static int	has_duplicates(t_stack *s)
 	return (0);
 }
 
-/* Fills a with the arguments, the first one on top, and gives b the same
-** capacity. On any invalid input it prints "Error" and exits. */
 void	parse_args(int argc, char **argv, t_stack *a, t_stack *b)
 {
 	int	count;

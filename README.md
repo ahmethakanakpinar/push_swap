@@ -75,3 +75,10 @@ and about 4900 for 500 numbers (limit 5500).
 - [Time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 - [push_swap_visualizer](https://github.com/o-reo/push_swap_visualizer):
   shows each instruction step by step
+
+### AI usage
+
+- I used AI for support while writing this README.
+- For the bonus part, I researched with AI the topics I needed to learn in
+  depth, down to their finest details and the theory behind them.
+- I got help from AI to test the project.

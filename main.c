@@ -6,15 +6,12 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:41:25 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/24 00:27:46 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/26 16:48:52 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* Replaces every value with its rank: 0 for the smallest, n - 1 for the
-** biggest. The sorting code only works with these ranks. b is still empty,
-** so its array holds the ranks for a moment before they are copied to a. */
 static void	index_values(t_stack *a, t_stack *b)
 {
 	int	i;
